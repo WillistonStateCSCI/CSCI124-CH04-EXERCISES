@@ -1,0 +1,86 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH04PE02 Test
+      id: ch04pe02-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE02 Test
+        setup-command: g++ CH04PE04.cpp -o test
+        command: "./test"
+        input: 3 1 2
+        expected-output: 1 2 3
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH04PE04 Test 1
+      id: ch04pe04-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE04 Test 1
+        setup-command: g++ CH04PE04.cpp -o test
+        command: "./test"
+        input: |-
+          rectangle
+          3
+          5
+        expected-output: |-
+          Area of the rectangle = 15.00
+          Perimeter of the rectangle = 16.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH04PE04 Test 2
+      id: ch04pe04-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE04 Test 2
+        setup-command: g++ CH04PE04.cpp -o test
+        command: "./test"
+        input: |-
+          circle
+          4
+        expected-output: |-
+          Area of the circle = 50.27
+          Circumference of the circle: 25.13
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH04PE04 Test 3
+      id: ch04pe04-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE04 Test 3
+        setup-command: g++ CH04PE04.cpp -o test
+        command: "./test"
+        input: |
+          cylinder
+          3
+          1
+        expected-output: |-
+          Volume of the cylinder = 9.42
+          Surface area of the cylinder: 25.13
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH04PE02-TEST_RESULTS: "${{steps.ch04pe02-test.outputs.result}}"
+        CH04PE04-TEST-1_RESULTS: "${{steps.ch04pe04-test-1.outputs.result}}"
+        CH04PE04-TEST-2_RESULTS: "${{steps.ch04pe04-test-2.outputs.result}}"
+        CH04PE04-TEST-3_RESULTS: "${{steps.ch04pe04-test-3.outputs.result}}"
+      with:
+        runners: ch04pe02-test,ch04pe04-test-1,ch04pe04-test-2,ch04pe04-test-3
