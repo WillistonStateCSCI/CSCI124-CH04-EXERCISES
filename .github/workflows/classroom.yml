@@ -75,6 +75,68 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 2
+    - name: CH04PE06 Test 1
+      id: ch04pe06-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE06 Test 1
+        setup-command: g++ CH04PE06.cpp -o test
+        command: "./test"
+        input: '5000'
+        expected-output: |-
+          The number of cookie boxes needed to hold the cookies: 208
+          Leftover cookies: 8
+          The number of containers needed to store the cookie boxes: 2
+          Leftover boxes: 58
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH04PE06 Test 2
+      id: ch04pe06-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE06 Test 2
+        setup-command: g++ CH04PE06.cpp -o test
+        command: "./test"
+        input: '5400'
+        expected-output: |-
+          The number of cookie boxes needed to hold the cookies: 225
+          The number of containers needed to store the cookie boxes: 3
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH04PE12 Test 1
+      id: ch04pe12-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE12 Test 1
+        setup-command: g++ CH04PE12.cpp -o test
+        command: "./test"
+        input: |-
+          100000
+          18000
+        expected-output: |-
+          The penalty added to the next bill is: $16400.00
+          The unpaid balance including the penalty is: $98400.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH04PE12 Test 2
+      id: ch04pe12-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH04PE12 Test 2
+        setup-command: g++ CH04PE12.cpp -o test
+        command: "./test"
+        input: |-
+          10000
+          10000
+        expected-output: |-
+          Thank you for paying the full amount.
+          You will receive $10.00 credit on your next bill.
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -82,5 +144,9 @@ jobs:
         CH04PE04-TEST-1_RESULTS: "${{steps.ch04pe04-test-1.outputs.result}}"
         CH04PE04-TEST-2_RESULTS: "${{steps.ch04pe04-test-2.outputs.result}}"
         CH04PE04-TEST-3_RESULTS: "${{steps.ch04pe04-test-3.outputs.result}}"
+        CH04PE06-TEST-1_RESULTS: "${{steps.ch04pe06-test-1.outputs.result}}"
+        CH04PE06-TEST-2_RESULTS: "${{steps.ch04pe06-test-2.outputs.result}}"
+        CH04PE12-TEST-1_RESULTS: "${{steps.ch04pe12-test-1.outputs.result}}"
+        CH04PE12-TEST-2_RESULTS: "${{steps.ch04pe12-test-2.outputs.result}}"
       with:
-        runners: ch04pe02-test,ch04pe04-test-1,ch04pe04-test-2,ch04pe04-test-3
+        runners: ch04pe02-test,ch04pe04-test-1,ch04pe04-test-2,ch04pe04-test-3,ch04pe06-test-1,ch04pe06-test-2,ch04pe12-test-1,ch04pe12-test-2
